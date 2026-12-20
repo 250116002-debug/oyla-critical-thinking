@@ -15,6 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vid{margin:0 0 28px}.vid .vt{font-weight:700;font-size:20px;margin:0 0 10px}.vid video{width:100%;border-radius:16px;background:#000;display:block}
 </style>
 </head>
 <body>
@@ -109,16 +110,16 @@ h1 b{color:var(--y)}
 {
 const UI={
  en:{points:'points',streak:'streak',best:'best',full:'⛶ Full screen',games:'Games',foot:'Scores stay on this device. Based on the Oyla Critical Thinking Crash Course and “Thinking Skills” (Butterworth & Thwaites).',sub:'Critical thinking · Module 1 · Lessons 1–8',lesson:'Lesson',
-  g:{ideas:['Key ideas','Learn','Big cards to present the main ideas, one at a time.'],story:['Story time','Read','Read the story together, then answer 3 questions.'],practice:['Practice case','Practice','Real-life cases: decide what a critical thinker would do.'],quiz:['Quiz challenge','Challenge','20 seconds per question. Points and streaks!'],speed:['Speed round','Speed','60 seconds. Every question of the lesson. How many can you get?'],task:['Your task','Write','The writing task, with a sample answer to discuss.']},
+  g:{videos:['Lesson videos','Watch','Two short animated videos, in English, Russian or Kazakh.'],ideas:['Key ideas','Learn','Big cards to present the main ideas, one at a time.'],story:['Story time','Read','Read the story together, then answer the questions.'],practice:['Practice case','Practice','Real-life cases: decide what a critical thinker would do.'],quiz:['Quiz challenge','Challenge','20 seconds per question. Points and streaks!'],speed:['Speed round','Speed','60 seconds. Every question of the lesson. How many can you get?'],task:['Your task','Write','The writing task, with a sample answer to discuss.']},
   next:'Next',prev:'Back',start:'Ready? Go! 🚀',right:'Correct! +',wrong:'Not quite. The answer is ',time:'Time is up!',again:'Play again',done:'Finished!',showSample:'Show sample answer',of:'of',questions:'Start the questions →'},
  ru:{points:'очков',streak:'серия',best:'рекорд',full:'⛶ Во весь экран',games:'Игры',foot:'Очки сохраняются на этом устройстве. По курсу Oyla «Интенсив по критическому мышлению» и книге «Thinking Skills» (Баттерворт и Туэйтс).',sub:'Критическое мышление · Модуль 1 · Уроки 1–8',lesson:'Урок',
-  g:{ideas:['Главные идеи','Учимся','Крупные карточки, чтобы показать главные идеи по одной.'],story:['История','Читаем','Прочитайте историю вместе и ответьте на 3 вопроса.'],practice:['Практика','Практика','Жизненные случаи: решите, как поступил бы критически мыслящий человек.'],quiz:['Квиз-челлендж','Челлендж','20 секунд на вопрос. Очки и серии!'],speed:['Скоростной раунд','Скорость','60 секунд. Все вопросы урока. Сколько успеете?'],task:['Задание','Пишем','Письменное задание и пример ответа для обсуждения.']},
+  g:{videos:['Видео урока','Смотрим','Два коротких анимированных видео на русском, английском или казахском.'],ideas:['Главные идеи','Учимся','Крупные карточки, чтобы показать главные идеи по одной.'],story:['История','Читаем','Прочитайте историю вместе и ответьте на вопросы.'],practice:['Практика','Практика','Жизненные случаи: решите, как поступил бы критически мыслящий человек.'],quiz:['Квиз-челлендж','Челлендж','20 секунд на вопрос. Очки и серии!'],speed:['Скоростной раунд','Скорость','60 секунд. Все вопросы урока. Сколько успеете?'],task:['Задание','Пишем','Письменное задание и пример ответа для обсуждения.']},
   next:'Дальше',prev:'Назад',start:'Готовы? Поехали! 🚀',right:'Верно! +',wrong:'Не совсем. Правильный ответ: ',time:'Время вышло!',again:'Играть ещё',done:'Готово!',showSample:'Показать пример ответа',of:'из',questions:'К вопросам →'},
  kk:{points:'ұпай',streak:'қатар',best:'рекорд',full:'⛶ Толық экран',games:'Ойындар',foot:'Ұпайлар осы құрылғыда сақталады. Oyla «Сыни ойлау: жеделдетілген курс» және «Thinking Skills» кітабы (Баттерворт пен Туэйтс) негізінде.',sub:'Сыни ойлау · 1-модуль · 1–8 сабақтар',lesson:'Сабақ',
-  g:{ideas:['Негізгі идеялар','Үйренеміз','Негізгі идеяларды бір-бірлеп көрсетуге арналған үлкен карточкалар.'],story:['Әңгіме','Оқимыз','Әңгімені бірге оқып, 3 сұраққа жауап беріңіз.'],practice:['Практика','Практика','Өмірдегі жағдайлар: сыни ойлайтын адам не істер еді?'],quiz:['Квиз-челлендж','Челлендж','Әр сұраққа 20 секунд. Ұпай мен қатар!'],speed:['Жылдам раунд','Жылдамдық','60 секунд. Сабақтың барлық сұрағы. Қаншасына үлгересіз?'],task:['Тапсырма','Жазамыз','Жазба тапсырма және талқылауға арналған үлгі жауап.']},
+  g:{videos:['Сабақ бейнелері','Көреміз','Қазақ, орыс немесе ағылшын тіліндегі екі қысқа анимациялық бейне.'],ideas:['Негізгі идеялар','Үйренеміз','Негізгі идеяларды бір-бірлеп көрсетуге арналған үлкен карточкалар.'],story:['Әңгіме','Оқимыз','Әңгімені бірге оқып, сұрақтарға жауап беріңіз.'],practice:['Практика','Практика','Өмірдегі жағдайлар: сыни ойлайтын адам не істер еді?'],quiz:['Квиз-челлендж','Челлендж','Әр сұраққа 20 секунд. Ұпай мен қатар!'],speed:['Жылдам раунд','Жылдамдық','60 секунд. Сабақтың барлық сұрағы. Қаншасына үлгересіз?'],task:['Тапсырма','Жазамыз','Жазба тапсырма және талқылауға арналған үлгі жауап.']},
   next:'Әрі қарай',prev:'Артқа',start:'Дайынсыз ба? Бастадық! 🚀',right:'Дұрыс! +',wrong:'Дәл емес. Дұрыс жауап: ',time:'Уақыт бітті!',again:'Тағы ойнау',done:'Дайын!',showSample:'Үлгі жауапты көрсету',of:'/',questions:'Сұрақтарға →'}};
-const ICON={ideas:'💡',story:'📖',practice:'🧩',quiz:'⚡',speed:'⏱️',task:'✍️'};
-const CLS={ideas:'',story:'',practice:'',quiz:'y',speed:'r',task:''};
+const ICON={videos:'🎬',ideas:'💡',story:'📖',practice:'🧩',quiz:'⚡',speed:'⏱️',task:'✍️'};
+const CLS={videos:'y',ideas:'',story:'',practice:'',quiz:'y',speed:'r',task:''};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=[],L=0,lang='en',S={pts:0,stk:0,best:0,stars:{}},timer=null;
@@ -130,7 +131,7 @@ function chrome(){document.documentElement.lang=lang==='kk'?'kk':lang;document.q
 function home(){clearInterval(timer);$('play').style.display='none';$('home').style.display='block';const l=D[L];
  $('tabs').innerHTML=D.map((x,i)=>`<button class="${i===L?'on':''}" data-i="${i}">${esc(u().lesson)} ${x.n}</button>`).join('');
  $('lname').textContent=tx(l.name);$('lbig').textContent='❓ '+tx(l.big);
- const list=['ideas','story','practice','quiz','speed'].concat(l.task?['task']:[]);
+ const list=(l.videos?['videos']:[]).concat(['ideas','story','practice','quiz','speed']).concat(l.task?['task']:[]);
  $('games').innerHTML=list.map(k=>{const g=u().g[k],st=S.stars[l.n+k]||0;return`<button class="game ${CLS[k]}" data-g="${k}"><span class="ic">${ICON[k]}</span><span class="k">${esc(g[1])}</span><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p><span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></button>`}).join('')}
 function open(k){clearInterval(timer);$('home').style.display='none';$('play').style.display='block';$('tm').textContent='';$('gt').textContent=ICON[k]+' '+u().g[k][0];window.scrollTo({top:0});G[k](D[L])}
 function prog(f){$('pg').style.width=Math.round(f*100)+'%'}
@@ -147,6 +148,9 @@ function ask(q,i,n,secs,cb,intro){let left=secs,done=false;prog(i/n);
  if(secs){$('tm').textContent=left;timer=setInterval(()=>{left--;$('tm').textContent=Math.max(0,left);if(left<=0)end(null)},1000)}}
 function run(key,qs,secs,intro){let i=0,score=0;const step=()=>{if(i>=qs.length)return finish(key,score,qs.length);ask(qs[i],i,qs.length,secs,ok=>{score+=ok;i++;step()},i===0?intro:null)};step()}
 const G={
+ videos(l){prog(0);const src=v=>'videos/'+v.file+(lang==='en'?'':'_'+lang)+'.mp4';let seen=0;
+  $('stage').innerHTML=l.videos.map((v,i)=>`<div class="vid"><div class="vt">${esc(tx(v.title))}</div><video controls playsinline preload="metadata" src="${src(v)}" data-i="${i}"></video></div>`).join('');
+  document.querySelectorAll('#stage video').forEach(el=>el.addEventListener('ended',()=>{seen++;prog(seen/l.videos.length);const id=l.n+'videos';S.stars[id]=Math.max(S.stars[id]||0,seen>=l.videos.length?3:2);save()}))},
  ideas(l){const cards=[{t:tx(l.big),x:tx(l.name),big:1}].concat(l.ideas.map(c=>({t:(c[lang]||c.en).t,x:(c[lang]||c.en).x})));let i=0;
   const show=()=>{prog((i+1)/cards.length);const c=cards[i];$('stage').innerHTML=`<div class="idea"><div class="n">${i?i+' / '+(cards.length-1):'❓'}</div><h3>${esc(c.t)}</h3><p>${esc(c.x)}</p></div><div class="nav"><button class="btn g" id="pv" ${i?'':'disabled'}>← ${esc(u().prev)}</button><button class="btn" id="nx2">${esc(i<cards.length-1?u().next+' →':u().games)}</button></div>`;
    $('pv').onclick=()=>{i--;show()};$('nx2').onclick=()=>{if(i<cards.length-1){i++;show()}else{S.stars[l.n+'ideas']=3;save();home()}}};
